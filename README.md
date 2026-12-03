@@ -25,8 +25,8 @@ A small, straightforward furniture e-commerce demo built with raw PHP, PDO, MySQ
 The migration is intended to run once; do not run it repeatedly because it adds columns and constraints.
 
 ## Demo accounts
-- Admin: `admin@example.com` / `password`
-- Customer: `customer@example.com` / `password`
+- Admin: `zhhadi50@gmail.com` / `password`
+- Customer: `rohim@gmail.com` / `password`
 
 Change demo passwords before exposing the project to a public network.
 
@@ -54,3 +54,12 @@ The fresh SQL includes furniture categories and sample products: sofas, coffee t
 
 ## Notes
 This is a learning/demo e-commerce application. Before production use, add HTTPS, strong unique passwords, mail delivery, payment gateway integration, backups, audit logging, rate limiting, image optimization, and a full security review. Review delivery fees, tax rules, stock reservation and return terms for your business.
+
+
+## Page-specific CSS
+
+Global reusable styles live in `assets/css/app.css`. Storefront page-only styles live in `assets/css/pages/`. The homepage uses `home.css` and the product detail page uses `product.css`. Other pages can add their own stylesheet using the PHP route name, for example `customer-cart.css`, `admin-banners.css`, or `auth-login.css`; the layout automatically loads a matching file when it exists. Keep shared components in `app.css` and page-only design rules in the matching page stylesheet.
+
+## Homepage banners
+
+Manage banners from Admin Panel → Homepage Banners. Active banners within their optional display dates appear in the homepage hero automatically, ordered by Sort Order. Multiple active banners rotate in a carousel. Banner title, subtitle, image and button text/link come from the database. If no active banner is available, the banner area is not rendered. Use a wide landscape image (around 1800 × 700 pixels) for best results.

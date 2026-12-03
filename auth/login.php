@@ -65,9 +65,9 @@ require BASE_PATH . '/includes/header.php';
                     <button type="submit" class="btn btn-dark w-100 py-2 fw-semibold">Sign In</button>
                 </form>
 
-                <div class="alert alert-light border small mt-4 mb-0">
+                <!-- <div class="alert alert-light border small mt-4 mb-0">
                     <strong>Demo Customer:</strong> <code>customer@example.com</code> / <code>password</code>
-                </div>
+                </div> -->
 
                 <hr class="my-4">
                 <div class="d-flex justify-content-between small">

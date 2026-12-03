@@ -12,9 +12,21 @@ $user = current_user();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <link rel="shortcut icon" href="<?= e(asset_url('fav.png')) ?>" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset_url('css/app.css')) ?>">
+    <?php
+    if (empty($pageCss)) {
+        $activeScript = realpath($_SERVER['SCRIPT_FILENAME'] ?? '') ?: '';
+        $relativeScript = $activeScript !== '' && str_starts_with($activeScript, BASE_PATH) ? ltrim(substr($activeScript, strlen(BASE_PATH)), DIRECTORY_SEPARATOR) : '';
+        $autoCssName = $relativeScript !== '' ? str_replace([DIRECTORY_SEPARATOR, '.php'], ['-', '.css'], $relativeScript) : '';
+        $autoCssPath = $autoCssName !== '' ? BASE_PATH . '/assets/css/pages/' . $autoCssName : '';
+        $pageCss = ($autoCssPath !== '' && is_file($autoCssPath)) ? $autoCssName : '';
+    }
+    if (!empty($pageCss)): ?>
+        <link rel="stylesheet" href="<?= e(asset_url('css/pages/' . ltrim($pageCss, '/'))) ?>">
+    <?php endif; ?>
 </head>
 
 <body class="bg-light">
@@ -22,8 +34,10 @@ $user = current_user();
     <div class="d-flex min-vh-100">
         <aside class="admin-sidebar bg-dark text-white p-3 d-flex flex-column flex-shrink-0">
             <a href="<?= e(app_url('admin/dashboard.php')) ?>" class="d-flex align-items-center gap-2 text-white text-decoration-none fs-5 fw-bold pb-3 mb-3 border-bottom border-secondary">
-                <i class="bi bi-shield-lock-fill text-warning"></i>
-                <span><?= e(APP_NAME) ?> Admin</span>
+                <!-- <i class="bi bi-shield-lock-fill text-warning"></i> -->
+                  <img src="<?= e(asset_url('logo.jpg')) ?>" alt="admin logo" style="max-height:42px;max-width:150px;object-fit:contain">
+                <span> Admin</span>
+                <!-- <span><?= e(APP_NAME) ?> Admin</span> -->
             </a>
 
             <ul class="nav nav-pills flex-column gap-1 mb-auto">
@@ -74,7 +88,7 @@ $user = current_user();
         <div class="flex-grow-1 d-flex flex-column">
             <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
                 <h1 class="h5 mb-0 fw-semibold"><?= e($headerHeading ?? 'Admin Panel') ?></h1>
-                <span class="badge text-bg-dark">Administrator</span>
+                <!-- <span class="badge text-bg-dark">Administrator</span> -->
             </header>
             <main class="p-4 flex-grow-1">
                 <?php require BASE_PATH . '/includes/flash.php'; ?>

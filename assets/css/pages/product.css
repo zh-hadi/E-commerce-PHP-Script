@@ -1,0 +1,40 @@
+
+/* Product detail page */
+.product-detail-layout { align-items: start; }
+.product-detail-frame {
+    background: #f0eee9;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.product-detail-frame img {
+    width: 100%;
+    max-height: 620px;
+    object-fit: contain;
+}
+.product-detail-category {
+    color: #89745e;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.product-detail-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.12;
+}
+.product-detail-price { color: #292820; font-size: 1.8rem; font-weight: 650; }
+.product-long-description {
+    color: #625f57;
+    font-size: 1rem;
+    line-height: 1.9;
+    white-space: normal;
+}
+.product-detail-actions .form-control { min-height: 48px; }
+@media (max-width: 767.98px) {
+    .product-detail-frame { min-height: 280px; }
+}

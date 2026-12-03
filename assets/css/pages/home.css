@@ -1,0 +1,388 @@
+/* Furniture storefront: restrained editorial palette and natural product imagery */
+:root {
+    --wood-ink: #292820;
+    --wood-muted: #77756b;
+    --wood-paper: #f6f4ef;
+    --wood-line: #e6e1d8;
+    --wood-accent: #9b7957
+}
+
+body {
+    color: var(--wood-ink);
+    background: #fbfaf7 !important
+}
+
+.navbar.bg-dark {
+    background: #292820 !important
+}
+
+.furniture-hero {
+    background: #eeece5;
+    padding: clamp(1.5rem, 4vw, 4rem);
+    overflow: hidden
+}
+
+.furniture-hero .eyebrow,
+.eyebrow {
+    font-size: .68rem;
+    letter-spacing: .16em;
+    font-weight: 700;
+    color: var(--wood-accent)
+}
+
+.furniture-hero h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.7rem, 5.5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.04em;
+    margin: 1rem 0
+}
+
+.furniture-hero h1 em {
+    font-weight: 400;
+    color: #8b7157
+}
+
+.furniture-hero p {
+    color: #6e6b62;
+    max-width: 470px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.6rem
+}
+
+.hero-photo {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.35rem
+}
+
+.section-heading h2,
+.furniture-note h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin: .35rem 0 0
+}
+
+.category-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .8rem
+}
+
+.category-tile {
+    background: #f0eee8;
+    border: 1px solid transparent;
+    padding: 1.15rem 1.1rem;
+    color: var(--wood-ink);
+    text-decoration: none;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color .15s, background .15s
+}
+
+.category-tile:hover,
+.category-tile.selected {
+    border-color: #a68a6d;
+    background: #e9e4da;
+    color: var(--wood-ink)
+}
+
+.category-tile span {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.12rem
+}
+
+.category-tile small {
+    color: var(--wood-muted);
+    font-size: .75rem
+}
+
+.catalog-search {
+    display: flex;
+    border-bottom: 1px solid #aaa397;
+    max-width: 260px;
+    width: 100%
+}
+
+.catalog-search input {
+    border: 0;
+    background: transparent;
+    padding: .65rem .25rem;
+    outline: 0;
+    width: 100%;
+    font-size: .9rem
+}
+
+.catalog-search button {
+    border: 0;
+    background: transparent;
+    padding: 0 .5rem;
+    color: var(--wood-ink)
+}
+
+.furniture-card {
+    background: #fff;
+    border: 1px solid #eeece6;
+    transition: transform .2s ease, border-color .2s ease;
+    display: flex;
+    flex-direction: column
+}
+
+.furniture-card:hover {
+    transform: translateY(-3px);
+    border-color: #d4c8b8
+}
+
+.furniture-card-image {
+    display: block;
+    background: #f0eee9;
+    overflow: hidden;
+    aspect-ratio: 4/3
+}
+
+.furniture-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease
+}
+
+.furniture-card:hover .furniture-card-image img {
+    transform: scale(1.035)
+}
+
+.furniture-card-body {
+    padding: 1rem 1.05rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1
+}
+
+.furniture-meta {
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #8a7b68;
+    font-size: .65rem;
+    font-weight: 700;
+    margin-bottom: .5rem
+}
+
+.furniture-card h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 .55rem
+}
+
+.furniture-card h3 a {
+    color: var(--wood-ink);
+    text-decoration: none
+}
+
+.furniture-card p {
+    font-size: .84rem;
+    line-height: 1.55;
+    color: var(--wood-muted);
+    margin-bottom: 1rem;
+    flex: 1
+}
+
+.furniture-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #efede8;
+    padding-top: .8rem
+}
+
+.furniture-card-bottom strong {
+    font-size: 1.05rem;
+    font-weight: 650
+}
+
+.furniture-card-bottom a {
+    color: var(--wood-ink);
+    font-size: 1.2rem;
+    text-decoration: none
+}
+
+.filter-chip {
+    padding: .42rem .8rem;
+    border: 1px solid var(--wood-line);
+    font-size: .8rem;
+    color: var(--wood-ink);
+    text-decoration: none
+}
+
+.filter-chip.active,
+.filter-chip:hover {
+    background: #292820;
+    color: white;
+    border-color: #292820
+}
+
+.empty-catalog {
+    background: #f1efe9;
+    padding: 3rem;
+    text-align: center;
+    color: var(--wood-muted)
+}
+
+.furniture-note {
+    background: #eeece5;
+    padding: 2rem 2.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem
+}
+
+.furniture-note p {
+    color: var(--wood-muted);
+    max-width: 600px;
+    margin: .7rem 0 0;
+    line-height: 1.7
+}
+
+.furniture-image-preview {
+    background: #f1efe9;
+    padding: .65rem;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.furniture-image-preview img {
+    max-height: 260px;
+    object-fit: contain
+}
+
+@media(max-width:767.98px) {
+    .category-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .hero-photo {
+        height: 260px
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .furniture-note {
+        align-items: flex-start;
+        flex-direction: column
+    }
+}
+
+/* Homepage dynamic banner */
+.store-banner {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    background: #e9e4da;
+    display: flex;
+    align-items: center;
+}
+.store-banner-image {
+    position: absolute;
+    inset: 0 0 0 42%;
+    width: 58%;
+    height: 100%;
+    object-fit: cover;
+}
+.store-banner-copy {
+    position: relative;
+    z-index: 1;
+    width: 54%;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background: linear-gradient(90deg, #eeece5 82%, rgba(238,236,229,0));
+}
+.store-banner-copy h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1.06;
+    max-width: 620px;
+    margin: .9rem 0 1rem;
+    color: #292820;
+}
+.store-banner-copy p {
+    max-width: 500px;
+    color: #6e6b62;
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+.store-banner .carousel-control-prev,
+.store-banner .carousel-control-next {
+    z-index: 3;
+    width: 5%;
+    opacity: .9;
+}
+.store-banner .carousel-indicators { z-index: 4; }
+.store-banner .carousel-indicators [data-bs-target] {
+    width: 8px; height: 8px; border: 0; border-radius: 50%;
+}
+.store-banner-empty { min-height: 1px; }
+.furniture-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .55rem;
+    margin-top: .85rem;
+}
+.furniture-card-actions .btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 2px;
+}
+.furniture-card-actions .btn-add-cart {
+    background: #292820;
+    color: #fff;
+    border: 1px solid #292820;
+}
+.furniture-card-actions .btn-add-cart:hover {
+    background: #51483b;
+    border-color: #51483b;
+}
+.furniture-card-actions .btn-view-details {
+    background: #fff;
+    color: #292820;
+    border: 1px solid #d8d2c8;
+}
+.furniture-card-actions .btn-view-details:hover {
+    background: #f1efe9;
+    border-color: #a68a6d;
+}
+.furniture-card-actions .btn:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 575.98px) {
+    .store-banner { min-height: 0; display: block; }
+    .store-banner-image { position: relative; inset: auto; width: 100%; height: 230px; display: block; }
+    .store-banner-copy { width: 100%; padding: 1.5rem; background: #eeece5; }
+    .store-banner .carousel-control-prev,
+    .store-banner .carousel-control-next { display: none; }
+    .furniture-card-actions { grid-template-columns: 1fr; }
+}

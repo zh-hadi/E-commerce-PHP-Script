@@ -35,17 +35,54 @@ try {
 } catch (Throwable $e) {
 }
 $pageTitle = ($search !== '' ? 'Search: ' . $search . ' — ' : '') . APP_NAME . ' Furniture';
+$pageCss = 'home.css';
 require BASE_PATH . '/includes/header.php';
 ?>
-<section class="furniture-hero mb-5">
-    <div class="row align-items-center g-4">
-        <div class="col-lg-7"><span class="eyebrow">A HOME, WELL CONSIDERED</span>
-            <h1>Furniture that feels<br><em>like it belongs.</em></h1>
-            <p>Thoughtful pieces, honest materials and everyday comfort. Find the right fit for every room.</p><a href="#shop" class="btn btn-dark btn-lg">Explore the collection <i class="bi bi-arrow-right ms-2"></i></a>
+<?php if (!empty($homeBanners)): ?>
+<section class="store-banner mb-5" aria-label="Featured offers">
+    <?php if (count($homeBanners) > 1): ?>
+    <div id="homepageBannerCarousel" class="carousel slide w-100" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-indicators">
+            <?php foreach ($homeBanners as $bannerIndex => $banner): ?>
+                <button type="button" data-bs-target="#homepageBannerCarousel" data-bs-slide-to="<?= $bannerIndex ?>" class="<?= $bannerIndex === 0 ? 'active' : '' ?>" <?= $bannerIndex === 0 ? 'aria-current="true"' : '' ?> aria-label="Slide <?= $bannerIndex + 1 ?>"></button>
+            <?php endforeach; ?>
         </div>
-        <div class="col-lg-5"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm contemporary living room" class="hero-photo"></div>
+        <div class="carousel-inner">
+            <?php foreach ($homeBanners as $bannerIndex => $banner): ?>
+                <div class="carousel-item <?= $bannerIndex === 0 ? 'active' : '' ?>">
+                    <div class="store-banner">
+                        <div class="store-banner-copy">
+                            <span class="eyebrow">A HOME, WELL CONSIDERED</span>
+                            <h1><?= e($banner['title']) ?></h1>
+                            <?php if (trim((string)$banner['subtitle']) !== ''): ?><p><?= nl2br(e($banner['subtitle'])) ?></p><?php endif; ?>
+                            <?php if (trim((string)$banner['button_text']) !== '' && trim((string)$banner['button_url']) !== ''): ?>
+                                <a class="btn btn-dark btn-lg" href="<?= e($banner['button_url']) ?>"><?= e($banner['button_text']) ?> <i class="bi bi-arrow-right ms-2"></i></a>
+                            <?php endif; ?>
+                        </div>
+                        <?php $bannerImageUrl = site_upload_url($banner['image'] ?? null); ?>
+                        <?php if ($bannerImageUrl): ?><img class="store-banner-image" src="<?= e($bannerImageUrl) ?>" alt="<?= e($banner['title']) ?>"><?php endif; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#homepageBannerCarousel" data-bs-slide="prev" aria-label="Previous banner"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#homepageBannerCarousel" data-bs-slide="next" aria-label="Next banner"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
     </div>
+    <?php else: $banner = $homeBanners[0]; $bannerImageUrl = site_upload_url($banner['image'] ?? null); ?>
+    <div class="store-banner w-100">
+        <div class="store-banner-copy">
+            <span class="eyebrow">A HOME, WELL CONSIDERED</span>
+            <h1><?= e($banner['title']) ?></h1>
+            <?php if (trim((string)$banner['subtitle']) !== ''): ?><p><?= nl2br(e($banner['subtitle'])) ?></p><?php endif; ?>
+            <?php if (trim((string)$banner['button_text']) !== '' && trim((string)$banner['button_url']) !== ''): ?>
+                <a class="btn btn-dark btn-lg" href="<?= e($banner['button_url']) ?>"><?= e($banner['button_text']) ?> <i class="bi bi-arrow-right ms-2"></i></a>
+            <?php endif; ?>
+        </div>
+        <?php if ($bannerImageUrl): ?><img class="store-banner-image" src="<?= e($bannerImageUrl) ?>" alt="<?= e($banner['title']) ?>"><?php endif; ?>
+    </div>
+    <?php endif; ?>
 </section>
+<?php endif; ?>
 <section class="mb-5">
     <div class="section-heading">
         <div><span class="eyebrow">SHOP BY ROOM</span>
@@ -69,7 +106,21 @@ require BASE_PATH . '/includes/header.php';
                             <div class="furniture-meta"><?= e($product['subcategory_name'] ?: $product['category_name'] ?: 'Furniture') ?></div>
                             <h3><a href="<?= e(app_url('public/product.php?id=' . (int)$product['id'])) ?>"><?= e($product['name']) ?></a></h3>
                             <p><?= e(mb_strimwidth($product['description'], 0, 105, '…')) ?></p>
-                            <div class="furniture-card-bottom"><strong><?= e(format_price($product['price'])) ?></strong><a href="<?= e(app_url('public/product.php?id=' . (int)$product['id'])) ?>" aria-label="View <?= e($product['name']) ?>"><i class="bi bi-arrow-up-right"></i></a></div>
+                            <div class="furniture-card-bottom"><strong><?= e(format_price($product['price'])) ?></strong></div>
+                            <div class="furniture-card-actions">
+                                <?php if ((int)$product['stock'] > 0 && !is_admin()): ?>
+                                    <form action="<?= e(app_url('customer/cart.php')) ?>" method="post" class="m-0">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="action" value="add">
+                                        <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit" class="btn btn-add-cart w-100"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+                                    </form>
+                                <?php else: ?>
+                                    <button type="button" class="btn btn-add-cart w-100" disabled><?= (int)$product['stock'] > 0 ? 'Admin View' : 'Out of Stock' ?></button>
+                                <?php endif; ?>
+                                <a class="btn btn-view-details" href="<?= e(app_url('public/product.php?id=' . (int)$product['id'])) ?>">View Details</a>
+                            </div>
                         </div>
                     </article>
                 </div><?php endforeach; ?></div><?php endif; ?>

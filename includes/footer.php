@@ -23,7 +23,7 @@ $logoUrl = site_upload_url(site_setting('logo'));
                 <div class="d-flex gap-3 fs-5">
                     <?php foreach (['facebook' => 'facebook', 'youtube' => 'youtube', 'instagram' => 'instagram'] as $key => $icon): $url = site_setting('social_' . $key);
                         if ($url): ?><a class="text-light" href="<?= e($url) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e(ucfirst($key)) ?>"><i class="bi bi-<?= e($icon) ?>"></i></a><?php endif;
-                                                                                                                                                                                                                                                                                                                                        endforeach; ?>
+                                                                                                                                                                                                    endforeach; ?>
                 </div>
             </div>
             <div class="col-lg-2 col-md-6">
@@ -46,6 +46,9 @@ $logoUrl = site_upload_url(site_setting('logo'));
         </div>
         <hr class="border-secondary">
         <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary"><span><?= e(site_setting('copyright_text', '© ' . date('Y') . ' ' . $siteName . '. All rights reserved.')) ?></span><span><?= e(site_setting('footer_credit', '')) ?></span></div>
+       
+         <a class="nav-link small text-secondary" href="<?= e(app_url('auth/admin_login.php')) ?>">Admin</a>
+                    
     </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

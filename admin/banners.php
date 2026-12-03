@@ -25,13 +25,22 @@ if (is_post()) {
             $title = trim((string)($_POST['title'] ?? ''));
             if ($title === '') throw new RuntimeException('Banner title is required.');
             $buttonUrl = trim((string)($_POST['button_url'] ?? ''));
-            if ($buttonUrl !== '' && !preg_match('~^(https?://|/)~i', $buttonUrl)) throw new RuntimeException('Button URL must be an http(s) URL or a local path.');
-            $values = [$title, trim((string)($_POST['subtitle'] ?? '')), $image, trim((string)($_POST['button_text'] ?? '')), $buttonUrl, isset($_POST['is_active']) ? 1 : 0, (int)($_POST['sort_order'] ?? 0)];
+            if ($buttonUrl !== '' && !preg_match('~^(https?://|/(?!/))~i', $buttonUrl)) throw new RuntimeException('Button URL must be an http(s) URL or a local path.');
+            $startsAtInput = trim((string)($_POST['starts_at'] ?? ''));
+            $endsAtInput = trim((string)($_POST['ends_at'] ?? ''));
+            $startsTimestamp = $startsAtInput !== '' ? strtotime($startsAtInput) : null;
+            $endsTimestamp = $endsAtInput !== '' ? strtotime($endsAtInput) : null;
+            if ($startsAtInput !== '' && $startsTimestamp === false) throw new RuntimeException('Please enter a valid banner start date.');
+            if ($endsAtInput !== '' && $endsTimestamp === false) throw new RuntimeException('Please enter a valid banner end date.');
+            if ($startsTimestamp !== null && $endsTimestamp !== null && $endsTimestamp < $startsTimestamp) throw new RuntimeException('Banner end date must be after the start date.');
+            $startsAt = $startsTimestamp !== null ? date('Y-m-d H:i:s', $startsTimestamp) : null;
+            $endsAt = $endsTimestamp !== null ? date('Y-m-d H:i:s', $endsTimestamp) : null;
+            $values = [$title, trim((string)($_POST['subtitle'] ?? '')), $image, trim((string)($_POST['button_text'] ?? '')), $buttonUrl, isset($_POST['is_active']) ? 1 : 0, (int)($_POST['sort_order'] ?? 0), $startsAt, $endsAt];
             if ($id) {
                 $values[] = $id;
-                $pdo->prepare('UPDATE banners SET title=?,subtitle=?,image=?,button_text=?,button_url=?,is_active=?,sort_order=? WHERE id=?')->execute($values);
+                $pdo->prepare('UPDATE banners SET title=?,subtitle=?,image=?,button_text=?,button_url=?,is_active=?,sort_order=?,starts_at=?,ends_at=? WHERE id=?')->execute($values);
             } else {
-                $pdo->prepare('INSERT INTO banners(title,subtitle,image,button_text,button_url,is_active,sort_order) VALUES(?,?,?,?,?,?,?)')->execute($values);
+                $pdo->prepare('INSERT INTO banners(title,subtitle,image,button_text,button_url,is_active,sort_order,starts_at,ends_at) VALUES(?,?,?,?,?,?,?,?,?)')->execute($values);
             }
             set_flash('success', 'Banner saved.');
         }
@@ -62,6 +71,11 @@ require BASE_PATH . '/includes/admin_header.php'; ?>
                         <div class="col-6"><label class="form-label">Button Text</label><input class="form-control" name="button_text" value="<?= e($edit['button_text'] ?? '') ?>"></div>
                         <div class="col-6"><label class="form-label">Button URL</label><input class="form-control" name="button_url" value="<?= e($edit['button_url'] ?? '') ?>"></div>
                     </div>
+                    <div class="row g-2 mt-2">
+                        <div class="col-md-6"><label class="form-label">Show From (optional)</label><input class="form-control" type="datetime-local" name="starts_at" value="<?= !empty($edit['starts_at']) ? e(date('Y-m-d\TH:i', strtotime($edit['starts_at']))) : '' ?>"></div>
+                        <div class="col-md-6"><label class="form-label">Show Until (optional)</label><input class="form-control" type="datetime-local" name="ends_at" value="<?= !empty($edit['ends_at']) ? e(date('Y-m-d\TH:i', strtotime($edit['ends_at']))) : '' ?>"></div>
+                    </div>
+                    <div class="form-text">Leave both dates empty to display the banner whenever it is active.</div>
                     <div class="row mt-3">
                         <div class="col-6"><label class="form-label">Sort Order</label><input class="form-control" type="number" name="sort_order" value="<?= (int)($edit['sort_order'] ?? 0) ?>"></div>
                         <div class="col-6 pt-4">
@@ -76,7 +90,9 @@ require BASE_PATH . '/includes/admin_header.php'; ?>
         <div class="card border-0 shadow-sm">
             <div class="card-body">
                 <h2 class="h5 fw-bold">Homepage Banners</h2><?php foreach ($rows as $b): ?><div class="d-flex gap-3 border-bottom py-3 align-items-center"><?php if ($b['image']): ?><img src="<?= e(site_upload_url($b['image'])) ?>" style="width:110px;height:65px;object-fit:cover" alt=""><?php endif; ?><div class="flex-grow-1"><strong><?= e($b['title']) ?></strong>
-                            <div class="small text-muted"><?= e($b['subtitle']) ?></div><span class="badge <?= $b['is_active'] ? 'text-bg-success' : 'text-bg-secondary' ?>"><?= $b['is_active'] ? 'Active' : 'Inactive' ?></span>
+                            <div class="small text-muted"><?= e($b['subtitle']) ?></div>
+                            <?php if (!empty($b['starts_at']) || !empty($b['ends_at'])): ?><div class="small text-muted mt-1">Schedule: <?= !empty($b['starts_at']) ? e(date('d M Y H:i', strtotime($b['starts_at']))) : 'Any time' ?> — <?= !empty($b['ends_at']) ? e(date('d M Y H:i', strtotime($b['ends_at']))) : 'No end date' ?></div><?php endif; ?>
+                            <span class="badge <?= $b['is_active'] ? 'text-bg-success' : 'text-bg-secondary' ?>"><?= $b['is_active'] ? 'Active' : 'Inactive' ?></span>
                         </div><a class="btn btn-sm btn-outline-dark" href="?edit=<?= (int)$b['id'] ?>">Edit</a>
                         <form method="post" onsubmit="return confirm('Delete banner?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$b['id'] ?>"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
                     </div><?php endforeach; ?>

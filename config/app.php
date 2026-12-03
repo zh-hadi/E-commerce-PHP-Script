@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-define('APP_NAME', 'RawShop');
+define('APP_NAME', 'Furniture Shop');
 define('APP_ENV', 'development');
 // Automatically detect the project URL from its folder under Apache's document root.
 // Works with any XAMPP folder name: /ecom, /hadi, /myshop, etc.

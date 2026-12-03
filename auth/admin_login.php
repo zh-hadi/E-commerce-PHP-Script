@@ -66,9 +66,9 @@ require BASE_PATH . '/includes/header.php';
                     <button type="submit" class="btn btn-warning w-100 py-2 fw-semibold">Sign In as Admin</button>
                 </form>
 
-                <div class="alert alert-light border small mt-4 mb-0">
+                <!-- <div class="alert alert-light border small mt-4 mb-0">
                     <strong>Demo Admin:</strong> <code>admin@example.com</code> / <code>password</code>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

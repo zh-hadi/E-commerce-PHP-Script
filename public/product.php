@@ -22,6 +22,7 @@ if (!$product) {
 
 $inStock = (int)$product['stock'] > 0;
 $pageTitle = $product['name'] . ' — ' . APP_NAME;
+$pageCss = 'product.css';
 require BASE_PATH . '/includes/header.php';
 ?>
 
@@ -34,12 +35,11 @@ require BASE_PATH . '/includes/header.php';
 
 <div class="card border-0 shadow-sm">
     <div class="card-body p-4 p-md-5">
-        <div class="row g-4 align-items-center">
+        <div class="row g-4 product-detail-layout">
             <div class="col-md-6">
-                <img
-                    src="<?= e(product_image_url($product['image'])) ?>"
-                    alt="<?= e($product['name']) ?>"
-                    class="img-fluid rounded border w-100 product-detail-img">
+                <div class="product-detail-frame">
+                    <img src="<?= e(product_image_url($product['image'])) ?>" alt="<?= e($product['name']) ?>">
+                </div>
             </div>
             <div class="col-md-6">
                 <div class="mb-2">
@@ -50,14 +50,14 @@ require BASE_PATH . '/includes/header.php';
                     <?php endif; ?>
                 </div>
 
-                <div class="text-muted small text-uppercase mb-2"><?= e($product['category_name'] ?? 'Furniture') ?><?= !empty($product['subcategory_name']) ? ' / ' . e($product['subcategory_name']) : '' ?></div>
-                <h1 class="h3 fw-bold mb-2"><?= e($product['name']) ?></h1>
-                <div class="fs-3 fw-bold text-primary mb-3"><?= e(format_price($product['price'])) ?></div>
+                <div class="product-detail-category mb-2"><?= e($product['category_name'] ?? 'Furniture') ?><?= !empty($product['subcategory_name']) ? ' / ' . e($product['subcategory_name']) : '' ?></div>
+                <h1 class="product-detail-title mb-3"><?= e($product['name']) ?></h1>
+                <div class="product-detail-price mb-3"><?= e(format_price($product['price'])) ?></div>
 
                 <div class="product-long-description mb-4"><?= nl2br(e($product['description'])) ?></div>
 
                 <?php if ($inStock && !is_admin()): ?>
-                    <form action="<?= e(app_url('customer/cart.php')) ?>" method="post" class="row g-2 align-items-end">
+                    <form action="<?= e(app_url('customer/cart.php')) ?>" method="post" class="row g-2 align-items-end product-detail-actions">
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
